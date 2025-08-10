@@ -45,8 +45,8 @@ export default defineConfig({
     strictPort: true
   },
   preview: {
-    port: parseInt(process.env.VITE_PORT || '5100'),
-    host: true,
-    strictPort: true
+    port: parseInt(process.env.PORT || process.env.VITE_PORT || '5100'),
+    host: '0.0.0.0',
+    strictPort: false
   }
 })

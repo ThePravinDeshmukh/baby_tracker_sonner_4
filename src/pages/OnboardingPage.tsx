@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
-import { Baby as BabyIcon, Calendar, User, Sparkles, Heart, Star } from 'lucide-react';
+import { Baby as BabyIcon, Calendar, User, Heart, Star } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
 import type { Baby } from '../types';
 

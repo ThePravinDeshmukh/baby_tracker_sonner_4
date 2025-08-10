@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview --port $PORT --host 0.0.0.0",
+    "start": "node server.js",
+    "serve": "vite preview --port $PORT --host 0.0.0.0"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.1",
@@ -15,6 +17,7 @@
     "@types/react-router-dom": "^5.3.3",
     "chart.js": "^4.5.0",
     "date-fns": "^4.1.0",
+    "express": "^4.21.2",
     "lucide-react": "^0.539.0",
     "mongodb": "^6.18.0",
     "react": "^19.1.1",
