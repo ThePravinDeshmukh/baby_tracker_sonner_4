@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
-import { Baby as BabyIcon, Calendar, User } from 'lucide-react';
+import { Baby as BabyIcon, Calendar, User, Sparkles, Heart, Star } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
 import type { Baby } from '../types';
 
@@ -39,28 +39,27 @@ const OnboardingPage: React.FC = () => {
   const prevStep = () => setStep(step - 1);
 
   return (
-    <div>
-      <div>
-        <form onSubmit={handleSubmit(onSubmit)}>
-          {/* Header */}
-          <div>
-            <div>
-              <BabyIcon />
-            </div>
-            <h1>Welcome to Baby Tracker</h1>
-            <p className="text-gray-600">Let's create your baby's profile to get started</p>
+    <div className="min-h-screen">
+      <div className="page-header">
+        <div className="text-center">
+          <div className="w-16 h-16 bg-blue-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+            <BabyIcon size={32} className="text-white" />
           </div>
+          <h1 className="page-title">Welcome to Baby Tracker</h1>
+          <p className="page-subtitle">Let's create your baby's profile to get started</p>
+        </div>
+      </div>
 
+      <div className="container pb-24">
+        <form onSubmit={handleSubmit(onSubmit)}>
           {/* Step Indicator */}
-          <div className="flex justify-center mb-8">
-            <div className="flex space-x-3">
+          <div className="text-center mb-6">
+            <div className="flex justify-center space-x-2">
               {[1, 2].map((stepNumber) => (
                 <div
                   key={stepNumber}
-                  className={`w-4 h-4 rounded-full transition-all duration-300 ${
-                    step >= stepNumber 
-                      ? 'bg-gradient-to-r from-primary-500 to-purple-600 shadow-glow' 
-                      : 'bg-gray-300'
+                  className={`w-3 h-3 rounded-full transition-colors ${
+                    step >= stepNumber ? 'bg-blue-500' : 'bg-white bg-opacity-30'
                   }`}
                 />
               ))}
@@ -68,127 +67,133 @@ const OnboardingPage: React.FC = () => {
           </div>
 
           {step === 1 && (
-            <div className="space-y-4">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">Baby Information</h2>
+            <div className="card">
+              <div className="card-header">
+                <h2 className="card-title text-slate-100">Baby Information</h2>
+              </div>
               
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Baby's Name
-                </label>
+              <div className="form-group">
+                <label className="block text-sm font-medium text-slate-200 mb-2">Baby's Name</label>
                 <div className="relative">
-                  <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                  <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
                   <input
                     {...register('name', { required: 'Baby name is required' })}
                     type="text"
-                    className="pl-10 w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                    className="pl-10 w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-slate-100 placeholder-slate-400"
                     placeholder="Enter baby's name"
                   />
                 </div>
-                {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>}
+                {errors.name && <p className="text-red-400 text-sm mt-1">{errors.name.message}</p>}
               </div>
 
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Date of Birth
-                </label>
+              <div className="form-group">
+                <label className="block text-sm font-medium text-slate-200 mb-2">Date of Birth</label>
                 <div className="relative">
-                  <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                  <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
                   <input
                     {...register('dateOfBirth', { required: 'Date of birth is required' })}
                     type="date"
-                    className="pl-10 w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                    className="pl-10 w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-slate-100"
                   />
                 </div>
-                {errors.dateOfBirth && <p className="text-red-500 text-sm mt-1">{errors.dateOfBirth.message}</p>}
+                {errors.dateOfBirth && <p className="text-red-400 text-sm mt-1">{errors.dateOfBirth.message}</p>}
               </div>
 
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Gender
-                </label>
+              <div className="form-group">
+                <label className="block text-sm font-medium text-slate-200 mb-2">Gender</label>
                 <div className="grid grid-cols-3 gap-3">
                   {[
-                    { value: 'male', label: 'Boy' },
-                    { value: 'female', label: 'Girl' },
-                    { value: 'other', label: 'Other' },
-                  ].map(({ value, label }) => (
-                    <label key={value} className="flex items-center justify-center">
+                    { value: 'male', label: 'Boy', icon: '👦' },
+                    { value: 'female', label: 'Girl', icon: '👧' },
+                    { value: 'other', label: 'Other', icon: '👶' },
+                  ].map(({ value, label, icon }) => (
+                    <div key={value} className="radio-option">
                       <input
                         {...register('gender', { required: 'Please select gender' })}
                         type="radio"
                         value={value}
+                        id={`gender-${value}`}
                         className="sr-only"
                       />
-                      <div className={`w-full py-3 px-4 border-2 rounded-lg text-center cursor-pointer transition-colors ${
+                      <label htmlFor={`gender-${value}`} className={`flex flex-col items-center p-3 border-2 rounded-lg cursor-pointer transition-colors ${
                         watch('gender') === value
-                          ? 'border-primary-500 bg-primary-50 text-primary-700'
-                          : 'border-gray-300 hover:border-gray-400'
+                          ? 'border-blue-500 bg-blue-900 text-blue-300'
+                          : 'border-slate-600 hover:border-slate-500 text-slate-300 bg-slate-700'
                       }`}>
-                        {label}
-                      </div>
-                    </label>
+                        <div className="text-lg mb-1">{icon}</div>
+                        <div className="text-sm font-medium">{label}</div>
+                      </label>
+                    </div>
                   ))}
                 </div>
-                {errors.gender && <p className="text-red-500 text-sm mt-1">{errors.gender.message}</p>}
+                {errors.gender && <p className="text-red-400 text-sm mt-1">{errors.gender.message}</p>}
               </div>
 
               <button
                 type="button"
                 onClick={nextStep}
-                className="w-full bg-gradient-to-r from-primary-500 to-purple-600 text-white py-4 px-6 rounded-xl font-semibold hover:from-primary-600 hover:to-purple-700 transition-all duration-300 shadow-glow transform hover:scale-105"
+                className="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition-colors flex items-center justify-center"
               >
                 Continue
+                <Heart className="inline-block ml-2 w-5 h-5" />
               </button>
             </div>
           )}
 
           {step === 2 && (
-            <div className="space-y-4">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">Preferences</h2>
+            <div className="card">
+              <div className="card-header">
+                <h2 className="card-title text-slate-100">Preferences</h2>
+              </div>
               
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Measurement Units
-                </label>
-                <div className="grid grid-cols-2 gap-3">
+              <div className="form-group">
+                <label className="block text-sm font-medium text-slate-200 mb-2">Temperature Units</label>
+                <div className="space-y-3">
                   {[
-                    { value: 'metric', label: 'Metric (kg, cm)', description: 'Kilograms, centimeters' },
-                    { value: 'imperial', label: 'Imperial (lbs, in)', description: 'Pounds, inches' },
-                  ].map(({ value, label, description }) => (
-                    <label key={value} className="flex items-center">
+                    { value: 'metric', label: 'Celsius', description: 'Temperature in °C (Growth measurements always in kg/cm)', icon: '🌡️' },
+                    { value: 'imperial', label: 'Fahrenheit', description: 'Temperature in °F (Growth measurements always in kg/cm)', icon: '📐' },
+                  ].map(({ value, label, description, icon }) => (
+                    <div key={value} className="radio-option">
                       <input
                         {...register('units', { required: 'Please select units' })}
                         type="radio"
                         value={value}
+                        id={`units-${value}`}
                         className="sr-only"
                       />
-                      <div className={`w-full p-4 border-2 rounded-lg cursor-pointer transition-colors ${
+                      <label htmlFor={`units-${value}`} className={`w-full p-4 border-2 rounded-lg cursor-pointer transition-colors ${
                         watch('units') === value
-                          ? 'border-primary-500 bg-primary-50'
+                          ? 'border-blue-500 bg-blue-50'
                           : 'border-gray-300 hover:border-gray-400'
                       }`}>
-                        <div className="font-medium text-gray-900">{label}</div>
-                        <div className="text-sm text-gray-600">{description}</div>
-                      </div>
-                    </label>
+                        <div className="flex items-center space-x-3">
+                          <div className="text-2xl">{icon}</div>
+                          <div>
+                            <div className="font-semibold text-gray-900">{label}</div>
+                            <div className="text-sm text-gray-600">{description}</div>
+                          </div>
+                        </div>
+                      </label>
+                    </div>
                   ))}
                 </div>
                 {errors.units && <p className="text-red-500 text-sm mt-1">{errors.units.message}</p>}
               </div>
 
-              <div className="flex space-x-4">
+              <div className="grid grid-cols-2 gap-4">
                 <button
                   type="button"
                   onClick={prevStep}
-                  className="flex-1 bg-gray-100 text-gray-700 py-4 px-6 rounded-xl font-semibold hover:bg-gray-200 transition-all duration-300"
+                  className="bg-gray-100 text-gray-700 py-3 px-6 rounded-lg font-semibold hover:bg-gray-200 transition-colors"
                 >
                   Back
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 bg-gradient-to-r from-success-500 to-primary-500 text-white py-4 px-6 rounded-xl font-semibold hover:from-success-600 hover:to-primary-600 transition-all duration-300 shadow-glow transform hover:scale-105"
+                  className="bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition-colors flex items-center justify-center"
                 >
                   Get Started
+                  <Star className="inline-block ml-2 w-5 h-5" />
                 </button>
               </div>
             </div>

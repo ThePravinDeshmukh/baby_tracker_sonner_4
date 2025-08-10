@@ -7,7 +7,8 @@ import DashboardPage from './pages/DashboardPage';
 import FeedingPage from './pages/FeedingPage';
 import DiaperPage from './pages/DiaperPage';
 import SleepPage from './pages/SleepPage';
-import GrowthHealthPage from './pages/GrowthHealthPage';
+import GrowthPage from './pages/GrowthPage';
+import HealthPage from './pages/HealthPage';
 import SettingsPage from './pages/SettingsPage';
 import './styles/custom.css';
 
@@ -29,8 +30,8 @@ function AppContent() {
         <Route path="feed" element={<FeedingPage />} />
         <Route path="diaper" element={<DiaperPage />} />
         <Route path="sleep" element={<SleepPage />} />
-        <Route path="growth" element={<GrowthHealthPage />} />
-        <Route path="health" element={<GrowthHealthPage />} />
+        <Route path="growth" element={<GrowthPage />} />
+        <Route path="health" element={<HealthPage />} />
         <Route path="settings" element={<SettingsPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

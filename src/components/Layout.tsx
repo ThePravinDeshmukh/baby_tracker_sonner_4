@@ -1,53 +1,61 @@
 import React from 'react';
-import { Outlet, Link } from 'react-router-dom';
-import { Home, Baby, Utensils, Bed, TrendingUp, Settings } from 'lucide-react';
+import { Outlet, Link, useLocation } from 'react-router-dom';
+import { House, Utensils, Baby, Bed, TrendingUp, Heart, Settings } from 'lucide-react';
 
 const Layout: React.FC = () => {
-  const navItems = [
-    { path: '/', icon: Home, label: 'Home' },
-    { path: '/feed', icon: Utensils, label: 'Feed' },
-    { path: '/diaper', icon: Baby, label: 'Diaper' },
-    { path: '/sleep', icon: Bed, label: 'Sleep' },
-    { path: '/growth', icon: TrendingUp, label: 'Growth' },
+  const location = useLocation();
+
+  const navigation = [
+    { name: 'Home', href: '/', icon: House },
+    { name: 'Feed', href: '/feed', icon: Utensils },
+    { name: 'Diaper', href: '/diaper', icon: Baby },
+    { name: 'Sleep', href: '/sleep', icon: Bed },
+    { name: 'Growth', href: '/growth', icon: TrendingUp },
+    { name: 'Health', href: '/health', icon: Heart },
   ];
 
   return (
-    <div>
+    <div className="min-h-screen">
       {/* Header */}
-      <header>
-        <div>
-          <div>
-            <h1>Baby Tracker</h1>
-            <Link to="/settings">
-              <Settings size={24} />
+      <header className="page-header">
+        <div className="container">
+          <div className="flex items-center justify-between">
+            <h1 className="text-xl font-bold text-white">Baby Tracker</h1>
+            <Link
+              to="/settings"
+              className="p-2 text-white text-opacity-80 hover:text-white rounded-lg hover:bg-white hover:bg-opacity-10 transition-all duration-200"
+            >
+              <Settings size={20} />
             </Link>
           </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main>
-        <div>
+      <main className="pb-24">
+        <div className="container">
           <Outlet />
         </div>
       </main>
 
       {/* Bottom Navigation */}
-      <nav>
-        <div>
-          <div>
-            {navItems.map(({ path, icon: Icon, label }) => {
-              return (
-                <Link
-                  key={path}
-                  to={path}
-                >
-                  <Icon size={22} />
-                  <span>{label}</span>
-                </Link>
-              );
-            })}
-          </div>
+      <nav className="nav-bottom">
+        <div className="nav-grid">
+          {navigation.map((item) => {
+            const Icon = item.icon;
+            const isActive = location.pathname === item.href;
+            
+            return (
+              <Link
+                key={item.name}
+                to={item.href}
+                className={`nav-item ${isActive ? 'active' : ''}`}
+              >
+                <Icon className="nav-icon" />
+                <span className="nav-label">{item.name}</span>
+              </Link>
+            );
+          })}
         </div>
       </nav>
     </div>

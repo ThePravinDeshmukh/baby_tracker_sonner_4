@@ -102,12 +102,12 @@ const SettingsPage: React.FC = () => {
           {/* Units */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Measurement Units
+              Temperature Units
             </label>
             <div className="grid grid-cols-2 gap-3">
               {[
-                { value: 'metric', label: 'Metric', description: 'kg, cm, °C' },
-                { value: 'imperial', label: 'Imperial', description: 'lbs, inches, °F' },
+                { value: 'metric', label: 'Celsius', description: '°C' },
+                { value: 'imperial', label: 'Fahrenheit', description: '°F' },
               ].map(({ value, label, description }) => (
                 <label key={value} className="flex items-center">
                   <input
